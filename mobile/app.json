@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "ShiftGuard Care",
+    "slug": "shiftguard-care",
+    "scheme": "shiftguardcare",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F8FAFC",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F8FAFC"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ai.shiftguard.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "ShiftGuard uses your location to verify you are near the shift site when you clock in or out.",
+        "NSMicrophoneUsageDescription": "ShiftGuard records short voice clips to turn your speech into text for the AI assistant.",
+        "NSPhotoLibraryUsageDescription": "ShiftGuard lets you attach a photo so the AI assistant can help describe or interpret it for your shift notes."
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "ai.shiftguard.app",
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0E7490"
+      },
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "RECORD_AUDIO"]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "ShiftGuard uses your location to verify clock-in distance to the shift address."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow ShiftGuard to attach photos for the AI assistant.",
+          "cameraPermission": "Allow ShiftGuard to take a photo for the AI assistant."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow ShiftGuard to record voice for the AI assistant."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
